@@ -47,6 +47,8 @@ declare class SharedState {
     /* pageViewId, which can changed by other trackers on page;
     * initialized by tracker sent first event */
     pageViewId?: string;
+    /* Set by createSharedState: flushes the queues once (configured transport), then removes the page listeners it added */
+    dispose?: () => void;
 }
 declare function createSharedState(): SharedState;
 /**
@@ -1225,7 +1227,7 @@ declare function getCssClassesAsString(elt: Element): string;
  */
 declare function deleteKeysFromLocalStorage(key: string): boolean;
 declare function mergeConfigs(config1: any, config2: any): any;
-declare function computeSamplingMode(controlIngestConfig: any): string;
+declare function computeSamplingMode(controlIngestConfig: any, getClid?: () => unknown): string;
 declare function removeCachedRandomNumber(): void;
 /**
  * @method truncateString
